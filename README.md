@@ -223,7 +223,7 @@ Every version was measured on the same machine, an AMD Ryzen 5 5600, with [`test
 
 On average (geometric mean) v0.2.0 is 16.9x faster than the first engine, runs 17.5x fewer instructions and uses 11.5x less memory. Sadly the interpreter used to be marginally faster in some previous commits after the rearchitecture, but added features lost some performance.
 
-v0.2.0 passes 336 of the 366 conformity tests.
+v0.2.0 passes 336 of the 366 conformity tests the table had then.
 
 ### v0.2.1
 
