@@ -25,7 +25,6 @@ tests:
 - lgtunit.pl: =~= absolute tolerance is 1e-10, lgtunit uses about 2e-14 where epsilon exists
 - conformity: an expected answer of A accepts any error (#244, #296, #279 for -(_))
 - conformity: a goal that fails or throws does not stop the row, so op/3 setup errors go unseen (#352-354, #360, #361)
-- number_chars: #46 was narrowed to trilog's answer; restore the cont table's alternatives or note it follows the first table's Cor.2 answer
 - iso_quad: the atom_length test at line 1176 cannot fail, and uses term_to_atom/2; test 'enchanted\<newline> evening' instead
 - iso_quad: 11 tests have no source (e.g. arg(-1,...), mod(7,_), sub_atom(a,...) false cases)
 - iso_quad: foo/1 clauses written call(@X) do not parse and are dropped silently
