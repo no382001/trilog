@@ -4,6 +4,7 @@
 usage: test/regressions.py RESULTS_DIR [NAME]   prints a verdict, exits 1 on new failures
        test/regressions.py --update RESULTS_DIR  rewrites the baseline from a run
 """
+import collections
 import glob
 import html
 import os
@@ -16,7 +17,7 @@ NAME = re.compile(r'\bname="([^"]*)"')
 
 
 def results(d):
-    failed, total, failures = set(), 0, 0
+    failed, total, failures = collections.Counter(), 0, 0
     for f in sorted(glob.glob(os.path.join(d, "*.xml"))):
         suite = os.path.basename(f)[: -len(".xml")]
         text = open(f, "rb").read().decode("utf-8", "replace")
@@ -28,7 +29,7 @@ def results(d):
             body = m.group(3) or ""
             if "<failure" in body or "<error" in body:
                 failures += 1
-                failed.add(f"{suite}\t{html.unescape(name.group(1))}")
+                failed[f"{suite}\t{html.unescape(name.group(1))}"] += 1
     return failed, total, failures
 
 
@@ -36,13 +37,13 @@ def main(args):
     if args[0] == "--update":
         failed, _, _ = results(args[1])
         with open(BASELINE, "w") as f:
-            f.writelines(line + "\n" for line in sorted(failed))
-        print(f"{len(failed)} known failures written to {BASELINE}")
+            f.writelines(line + "\n" for line in sorted(failed.elements()))
+        print(f"{sum(failed.values())} known failures written to {BASELINE}")
         return 0
     name = args[1] if len(args) > 1 else os.path.basename(args[0])
-    known = set(open(BASELINE).read().splitlines()) if os.path.exists(BASELINE) else set()
+    known = collections.Counter(open(BASELINE).read().splitlines() if os.path.exists(BASELINE) else [])
     failed, total, failures = results(args[0])
-    new, fixed = sorted(failed - known), sorted(known - failed)
+    new, fixed = sorted((failed - known).elements()), sorted((known - failed).elements())
     passed = total - failures
     if new:
         print(f"- **{name}**: {len(new)} new failure(s), {passed}/{total} pass")

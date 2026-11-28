@@ -2235,3 +2235,87 @@ writeq(?).
 
 ?
 
+369
+
+writeq(?-).
+
+?-
+
+370
+
+writeq(./*).
+
+./*
+
+371
+
+writeq({*}).
+
+{*}
+
+372
+
+writeq(.*).
+
+.*
+
+373
+
+writeq(...*).
+
+...*
+
+374
+
+[.
+
+syntax err.
+
+375
+
+{.
+
+syntax err.
+
+376
+
+writeq(E).
+
+e.g. _1
+
+377
+
+write_term(., [ignore_ops(true)]).
+
+.
+
+380
+
+write_term([' '], [ignore_ops(true)]).
+
+.( ,[])
+
+378
+
+writeq(--> /2).
+
+syntax err.
+
+379
+
+writeq((-->)/2).
+
+(-->)/2
+
+381
+
+writeq([',']).
+
+[',']
+
+382
+
+Finis ().
+
+syntax err.
+
