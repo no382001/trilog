@@ -26,7 +26,7 @@ The "tri" is for three: the three states of the ABC algorithm, which trilog's so
 
 ### Reached
 
-- **Syntactic conformity.** trilog passes all 366 [syntactic conformity tests](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing), since v0.2.1.
+- **Syntactic conformity.** trilog passes all 380 [syntactic conformity tests](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing), since v0.2.1.
 - **Useful work on a Raspberry Pi Pico W.** trilog does real tasks on a 264 KB microcontroller, written in portable ISO Prolog, with C only for the hardware. [`pico/`](pico/) is an HTTP server in Prolog that serves pages, switches the LED, and shows memory stats, a mail log and the files built into the image.
 
 ### Current
@@ -40,8 +40,8 @@ trilog runs four ISO 13211-1 test suites written outside the project. CI fails o
 
 | Suite | Covers | Passed |
 | --- | --- | --- |
-| [Ulrich Neumerkel's conformity table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing) | reading and writing terms | 366/366 |
-| [Ulrich Neumerkel's `number_chars/2` table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars_cont) | `number_chars/2`, including the cases of the [first table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars) | 97/97 |
+| [Ulrich Neumerkel's conformity table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing) | reading and writing terms | 380/380 |
+| [Ulrich Neumerkel's `number_chars/2` table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars_cont) | `number_chars/2`, including the cases of the [first table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars) | 92/92 |
 | Péter Szabó and Péter Szeredi's ISO suite, in part | control constructs, type checks, term inspection, arithmetic, all-solutions, the database and atoms | 463/463 |
 | [Logtalk's Prolog tests](https://github.com/LogtalkDotOrg/logtalk3/tree/master/tests/prolog), from the standard and from Szabó and Szeredi | the rest of Szabó and Szeredi, including streams, character and byte I/O, `read_term/3`, `write_term/3` and `op/3` | 931/981 |
 
@@ -241,7 +241,7 @@ On average (geometric mean) v0.2.1 is 1.29x faster than v0.2.0, runs 1.25x fewer
 
 v0.2.0's CLI also loaded four libraries by default, and started in 1.1 ms, 5.3M instructions and 2.9 MB. v0.2.1's CLI loads only the core.
 
-v0.2.1 passes all 366 conformity tests.
+v0.2.1 passes all 380 conformity tests.
 
 ### Next: the ZIP VM
 
