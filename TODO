@@ -15,6 +15,23 @@ missing requirements:
 - missing iso builtins: char_conversion/2 (the char_conversion flag can be set, but there is no table)
 - a build without glibc: drop getenv, assert, ctype and errno from the engine, leaving stdio (default I/O), setjmp and libm
 
+tests:
+- logtalk: the converter skips succeeds/fails/throws(Id), so 226 standard tests are not ported (type checks, fail/0, true/0, get_*, peek_*, close/2, at_end_of_stream/1, set_input/1, set_output/1, flush_output/1); commit tools/logtalk_to_quad.py from stash@{0}
+- logtalk: 7 tests dropped silently: iso_acyclic_term_1_01, and the quick_check tests in number_chars_2, number_codes_2, term_variables_2
+- logtalk: iso_atom_length_2_02 lost its backslash-newline continuation
+- logtalk: stream_property_2 cleanup runs as a directive with unbound variables, so two streams stay open
+- logtalk: deterministic tests do not check determinism
+- quad: expected errors match by unification (lib/quad.pl matches_error); use subsumes_term/2 as lgtunit does
+- lgtunit.pl: =~= absolute tolerance is 1e-10, lgtunit uses about 2e-14 where epsilon exists
+- conformity: an expected answer of A accepts any error (#244, #296, #279 for -(_))
+- conformity: a goal that fails or throws does not stop the row, so op/3 setup errors go unseen (#352-354, #360, #361)
+- number_chars: #46 was narrowed to trilog's answer; restore the cont table's alternatives or note it follows the first table's Cor.2 answer
+- iso_quad: the atom_length test at line 1176 cannot fail, and uses term_to_atom/2; test 'enchanted\<newline> evening' instead
+- iso_quad: 11 tests have no source (e.g. arg(-1,...), mod(7,_), sub_atom(a,...) false cases)
+- iso_quad: foo/1 clauses written call(@X) do not parse and are dropped silently
+- iso_quad: asserta/assertz setup loads the states after the examples, not the standard's starting database
+- iso_quad: the sub_atom(a, N, 1, 2, 1+2) test appears twice (lines 1537, 1540)
+
 guidelines:
 - as much logic in prolog as possible
 - minimize the interpreter code in C

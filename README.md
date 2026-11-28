@@ -43,7 +43,7 @@ trilog runs four ISO 13211-1 test suites written outside the project. CI fails o
 | [Ulrich Neumerkel's conformity table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing) | reading and writing terms | 380/380 |
 | [Ulrich Neumerkel's `number_chars/2` table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars_cont) | `number_chars/2`, including the cases of the [first table](https://www.complang.tuwien.ac.at/ulrich/iso-prolog/number_chars) | 92/92 |
 | Péter Szabó and Péter Szeredi's ISO suite, in part | control constructs, type checks, term inspection, arithmetic, all-solutions, the database and atoms | 463/463 |
-| [Logtalk's Prolog tests](https://github.com/LogtalkDotOrg/logtalk3/tree/master/tests/prolog), from the standard and from Szabó and Szeredi | the rest of Szabó and Szeredi, including streams, character and byte I/O, `read_term/3`, `write_term/3` and `op/3` | 931/981 |
+| [Logtalk's Prolog tests](https://github.com/LogtalkDotOrg/logtalk3/tree/master/tests/prolog), from the standard and from Szabó and Szeredi | more of Szabó and Szeredi, including `read_term/3`, `write_term/3` and `op/3` | 931/981 |
 
 ## Build
 
