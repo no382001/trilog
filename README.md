@@ -229,7 +229,7 @@ v0.2.0 passes 336 of the 366 conformity tests the table had then.
 
 v0.2.1 is faster again:
 
-| Workload | v0.2.0 ([`5b8feef`](https://github.com/no382001/trilog/commit/5b8feef550df7375eab563fd1a72ab316da3899e)) | v0.2.1 ([`4f9dd72`](https://github.com/no382001/trilog/commit/4f9dd729775cf7c51d04007845708e548d06105f)) | Faster | Fewer instructions | Less memory |
+| Workload | v0.2.0 ([`5b8feef`](https://github.com/no382001/trilog/commit/5b8feef550df7375eab563fd1a72ab316da3899e)) | v0.2.1 ([`354a129`](https://github.com/no382001/trilog/commit/354a129b6231730db04a24b52ba50b764c4db6a2)) | Faster | Fewer instructions | Less memory |
 | --- | --- | --- | --- | --- | --- |
 | start and exit | 0.52 ms, 1.1M ins, 2.4 MB | 0.57 ms, 1.3M ins, 2.4 MB | 0.91x | 0.84x | 1.00x |
 | naive reverse, 300 elements | 7.0 ms, 105M ins, 3.0 MB | 5.7 ms, 82M ins, 2.8 MB | 1.23x | 1.28x | 1.07x |
